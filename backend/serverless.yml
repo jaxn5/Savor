@@ -33,3 +33,15 @@ functions:
       - http:
           path: /sync
           method: post
+  createLinkToken:
+    handler: src/handlers/link.createLinkToken
+    events:
+      - http:
+          path: /link/token
+          method: post
+  exchangePublicToken:
+    handler: src/handlers/link.exchangePublicToken
+    events:
+      - http:
+          path: /link/exchange
+          method: post
