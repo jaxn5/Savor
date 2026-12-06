@@ -1,0 +1,35 @@
+org: fitzfintech
+service: financial-dashboard-api
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  environment:
+    PLAID_CLIENT_ID: ${env:PLAID_CLIENT_ID}
+    PLAID_SECRET: ${env:PLAID_SECRET}
+    PLAID_ENV: ${env:PLAID_ENV}
+    SUPABASE_URL: ${env:SUPABASE_URL}
+    SUPABASE_SERVICE_ROLE_KEY: ${env:SUPABASE_SERVICE_ROLE_KEY}
+
+build:
+  esbuild:
+    format: esm
+
+plugins:
+  - serverless-offline
+
+functions:
+  sandboxLink:
+    handler: src/handlers/sandboxLink.handler
+    events:
+      - http:
+          path: /sandbox/link
+          method: post
+  syncData:
+    handler: src/handlers/syncData.handler
+    events:
+      - http:
+          path: /sync
+          method: post
