@@ -7,6 +7,8 @@ dist/
 build/
 out/
 *.tsbuildinfo
+backend/.serverless/
+backend/undefined/temp/tsx-jaxma/
 
 # Environment variables and sensitive info
 .env
