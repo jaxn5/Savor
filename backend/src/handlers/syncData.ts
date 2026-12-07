@@ -1,22 +1,35 @@
-import type { APIGatewayProxyHandler } from 'aws-lambda';
+import type {
+  APIGatewayProxyResult,
+  Handler,
+} from 'aws-lambda';
 import { plaidClient } from '../services/plaid.js';
 import { supabase } from '../services/supabase.js';
 
-export const handler: APIGatewayProxyHandler = async (event) => {
+type SyncEvent = {
+  body?: string | { userId?: string } | null;
+  scheduled?: boolean;
+};
+
+export const handler: Handler<SyncEvent, APIGatewayProxyResult> = async (event) => {
   try {
-    const { userId } = JSON.parse(event.body || '{}');
+    const body = typeof event.body === 'string' ? JSON.parse(event.body) : event.body || {};
+    const targetUserId = body.userId;
 
-    // Fetch all linked banks for this user
-    const { data: items, error } = await supabase
-      .from('bank_items')
-      .select('*')
-      .eq('user_id', userId);
+    let query = supabase.from('bank_items').select('*');
+    if (targetUserId) {
+      query = query.eq('user_id', targetUserId);
+    }
 
+    const { data: items, error } = await query;
     if (error) throw error;
-    if (!items) throw new Error('No bank items found');
+    if (!items || items.length === 0) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ success: true, syncedItems: 0 }),
+      };
+    }
 
     for (const item of items) {
-      // 1. Sync Account Balances
       const accountsRes = await plaidClient.accountsGet({
         access_token: item.access_token,
       });
@@ -24,7 +37,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
       const accountRows = accountsRes.data.accounts.map((acc) => ({
         id: acc.account_id,
         item_id: item.item_id,
-        user_id: userId,
+        user_id: item.user_id,
         name: acc.name,
         mask: acc.mask,
         type: acc.type,
@@ -38,7 +51,6 @@ export const handler: APIGatewayProxyHandler = async (event) => {
         .upsert(accountRows);
       if (accountError) throw accountError;
 
-      // 2. Sync Transactions Incrementally via Cursor
       let cursor = item.cursor || undefined;
       let hasMore = true;
 
@@ -53,7 +65,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
         const upserts = [...added, ...modified].map((tx) => ({
           id: tx.transaction_id,
           account_id: tx.account_id,
-          user_id: userId,
+          user_id: item.user_id,
           amount: tx.amount,
           date: tx.date,
           name: tx.merchant_name || tx.name,
@@ -81,7 +93,6 @@ export const handler: APIGatewayProxyHandler = async (event) => {
         hasMore = has_more;
       }
 
-      // Save latest cursor for next run
       const { error: cursorError } = await supabase
         .from('bank_items')
         .update({ cursor })
@@ -94,6 +105,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
       body: JSON.stringify({ success: true, syncedItems: items.length }),
     };
   } catch (err: any) {
+    console.error('Sync error:', err);
     return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
   }
 };
