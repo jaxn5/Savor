@@ -6,7 +6,15 @@ provider:
   name: aws
   runtime: nodejs20.x
   region: us-east-1
+  memorySize: 256
   logRetentionInDays: 14
+  apiGateway:
+    apiKeys:
+      - name: ${sls:stage}-financial-dashboard-client
+    usagePlan:
+      throttle:
+        burstLimit: 10
+        rateLimit: 5
   environment:
     PLAID_CLIENT_ID: ${env:PLAID_CLIENT_ID}
     PLAID_SECRET: ${env:PLAID_SECRET}
@@ -24,12 +32,13 @@ plugins:
 functions:
   sandboxLink:
     handler: src/handlers/sandboxLink.handler
-    timeout: 10
+    timeout: 15
     reservedConcurrency: 2
     events:
       - http:
           path: /sandbox/link
           method: post
+          private: true
   syncData:
     handler: src/handlers/syncData.handler
     timeout: 30
@@ -38,6 +47,7 @@ functions:
       - http:
           path: /sync
           method: post
+          private: true
       - schedule:
           method: scheduler
           rate: cron(0 2 * * ? *)
@@ -46,17 +56,19 @@ functions:
             scheduled: true
   createLinkToken:
     handler: src/handlers/link.createLinkToken
-    timeout: 10
+    timeout: 15
     reservedConcurrency: 2
     events:
       - http:
           path: /link/token
           method: post
+          private: true
   exchangePublicToken:
     handler: src/handlers/link.exchangePublicToken
-    timeout: 10
+    timeout: 15
     reservedConcurrency: 2
     events:
       - http:
           path: /link/exchange
           method: post
+          private: true
