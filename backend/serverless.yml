@@ -4,7 +4,7 @@ useDotenv: true
 
 provider:
   name: aws
-  runtime: nodejs20.x
+  runtime: nodejs22.x
   region: us-east-1
   memorySize: 256
   logRetentionInDays: 14
@@ -25,6 +25,8 @@ provider:
 build:
   esbuild:
     format: esm
+    external:
+      - plaid
 
 plugins:
   - serverless-offline
@@ -41,7 +43,7 @@ functions:
           private: true
   syncData:
     handler: src/handlers/syncData.handler
-    timeout: 30
+    timeout: 28
     reservedConcurrency: 1
     events:
       - http:
