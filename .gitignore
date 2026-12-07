@@ -11,6 +11,8 @@ out/
 # Environment variables and sensitive info
 .env
 .env.local
+.env.dev
+.env.prod
 .env.*.local
 
 # OS generated files

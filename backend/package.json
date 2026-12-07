@@ -4,6 +4,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "offline:dev": "node --env-file=.env.dev ./node_modules/serverless/run.js offline start --stage dev",
+    "offline:prod": "node --env-file=.env.prod ./node_modules/serverless/run.js offline start --stage prod",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
