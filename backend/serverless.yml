@@ -10,7 +10,7 @@ provider:
   logRetentionInDays: 14
   apiGateway:
     apiKeys:
-      - name: ${sls:stage}-financial-dashboard-client-v2
+      - name: ${sls:stage}-financial-dashboard-client-v3
     usagePlan:
       throttle:
         burstLimit: 10
