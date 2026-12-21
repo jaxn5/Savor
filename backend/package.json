@@ -4,6 +4,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "offline:local": "node --env-file=./supabase/.env.local ./node_modules/serverless/run.js offline start --stage local",
     "offline:dev": "node --env-file=.env.dev ./node_modules/serverless/run.js offline start --stage dev",
     "offline:prod": "node --env-file=.env.prod ./node_modules/serverless/run.js offline start --stage prod",
     "test": "node --import tsx --test src/services/auth.test.ts"
@@ -24,6 +25,7 @@
     "serverless": "^4.44.0",
     "serverless-esbuild": "^1.57.2",
     "serverless-offline": "^14.8.3",
+    "supabase": "^3.7.0",
     "tsx": "4.23.14",
     "typescript": "^7.0.2"
   }
