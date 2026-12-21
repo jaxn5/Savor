@@ -166,3 +166,5 @@ BEGIN
   END LOOP;
 END
 $$;
+
+GRANT SELECT, UPDATE ON TABLE public.plaid_items TO service_role;
