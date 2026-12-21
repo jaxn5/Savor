@@ -11,6 +11,7 @@ provider:
   apiGateway:
     apiKeys:
       - name: ${sls:stage}-financial-dashboard-client
+      - name: ${sls:stage}-financial-dashboard-client-v2
     usagePlan:
       throttle:
         burstLimit: 10
@@ -20,6 +21,7 @@ provider:
     PLAID_SECRET: ${env:PLAID_SECRET}
     PLAID_ENV: ${env:PLAID_ENV}
     SUPABASE_URL: ${env:SUPABASE_URL}
+    SUPABASE_ANON_KEY: ${env:SUPABASE_ANON_KEY}
     SUPABASE_SERVICE_ROLE_KEY: ${env:SUPABASE_SERVICE_ROLE_KEY}
 
 build:
