@@ -35,9 +35,11 @@ struct HomeView: View {
                     }
                     .tag(FinanceTab.income)
             }
+            .tint(.white)
             .toolbar(.visible, for: .tabBar)
-            .toolbarBackground(Color(.secondarySystemGroupedBackground), for: .tabBar)
+            .toolbarBackground(.indigo, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
+            .toolbarColorScheme(.dark, for: .tabBar)
             .navigationTitle(selectedTab.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -47,6 +49,7 @@ struct HomeView: View {
                     } label: {
                         Image(systemName: "gearshape")
                     }
+                    .tint(.indigo)
                     .accessibilityLabel("Settings")
                 }
             }
