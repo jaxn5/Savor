@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+	/* Begin PBXBuildFile section */
+			F00D00000000000000000001 /* Supabase in Frameworks */ = {
+				isa = PBXBuildFile;
+				productRef = F00D00000000000000000002 /* Supabase */;
+			};
+	/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C6A6C64830DAD09100CDEC2E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +31,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F00D00000000000000000004 /* Supabase.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Supabase.xcconfig; sourceTree = "<group>"; };
 		C6A6C63830DAD09000CDEC2E /* FinanceDashboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FinanceDashboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6A6C64730DAD09100CDEC2E /* FinanceDashboardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinanceDashboardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6A6C65130DAD09100CDEC2E /* FinanceDashboardUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinanceDashboardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,6 +60,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F00D00000000000000000001 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,8 +87,17 @@
 				C6A6C63A30DAD09000CDEC2E /* FinanceDashboard */,
 				C6A6C64A30DAD09100CDEC2E /* FinanceDashboardTests */,
 				C6A6C65430DAD09100CDEC2E /* FinanceDashboardUITests */,
+				F00D00000000000000000005 /* Config */,
 				C6A6C63930DAD09000CDEC2E /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		F00D00000000000000000005 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F00D00000000000000000004 /* Supabase.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		C6A6C63930DAD09000CDEC2E /* Products */ = {
@@ -112,6 +130,7 @@
 			);
 			name = FinanceDashboard;
 			packageProductDependencies = (
+				F00D00000000000000000002 /* Supabase */,
 			);
 			productName = FinanceDashboard;
 			productReference = C6A6C63830DAD09000CDEC2E /* FinanceDashboard.app */;
@@ -199,6 +218,9 @@
 			productRefGroup = C6A6C63930DAD09000CDEC2E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
+			packageReferences = (
+				F00D00000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			targets = (
 				C6A6C63730DAD09000CDEC2E /* FinanceDashboard */,
 				C6A6C64630DAD09100CDEC2E /* FinanceDashboardTests */,
@@ -394,6 +416,8 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_SUPABASE_PUBLISHABLE_KEY = "$(SUPABASE_PUBLISHABLE_KEY)";
+				INFOPLIST_KEY_SUPABASE_URL = "$(SUPABASE_URL)";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -423,6 +447,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 26.5;
 			};
+			baseConfigurationReference = F00D00000000000000000004 /* Supabase.xcconfig */;
 			name = Debug;
 		};
 		C6A6C65D30DAD09100CDEC2E /* Release */ = {
@@ -436,6 +461,8 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_SUPABASE_PUBLISHABLE_KEY = "$(SUPABASE_PUBLISHABLE_KEY)";
+				INFOPLIST_KEY_SUPABASE_URL = "$(SUPABASE_URL)";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -465,6 +492,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 26.5;
 			};
+			baseConfigurationReference = F00D00000000000000000004 /* Supabase.xcconfig */;
 			name = Release;
 		};
 		C6A6C65F30DAD09100CDEC2E /* Debug */ = {
@@ -605,6 +633,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F00D00000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.51.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F00D00000000000000000002 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F00D00000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C6A6C63030DAD09000CDEC2E /* Project object */;
 }

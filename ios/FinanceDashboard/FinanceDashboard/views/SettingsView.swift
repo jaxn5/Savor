@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var authViewModel: AuthViewModel
 
     var body: some View {
         NavigationStack {
@@ -20,6 +21,21 @@ struct SettingsView: View {
                     Text("Settings will be connected to your account in a later step.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    if let errorMessage = authViewModel.errorMessage {
+                        Text(errorMessage)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                    }
+
+                    Button("Sign out", role: .destructive) {
+                        Task {
+                            await authViewModel.signOut()
+                        }
+                    }
+                    .disabled(authViewModel.isWorking)
                 }
             }
             .navigationTitle("Settings")
