@@ -26,6 +26,7 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+*.xcuserstate
 
 # Logs and runtime data
 npm-debug.log*
