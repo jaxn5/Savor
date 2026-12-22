@@ -1,40 +1,68 @@
 import SwiftUI
 
 struct HomeView: View {
+    @State private var selectedTab: FinanceTab = .dashboard
+    @State private var isSettingsPresented = false
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    Text("Good morning")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text("Your finances")
-                        .font(.largeTitle.bold())
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Total Balance")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-
-                        Text("$0.00")
-                            .font(.system(size: 36, weight: .bold))
+            TabView(selection: $selectedTab) {
+                DashboardView()
+                    .tabItem {
+                        Label("Dashboard", systemImage: "square.grid.2x2")
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(24)
-                    .background(
-                        Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 20)
-                    )
+                    .tag(FinanceTab.dashboard)
 
-                    Text("Recent transactions")
-                        .font(.title2.bold())
+                AccountsView()
+                    .tabItem {
+                        Label("Accounts", systemImage: "building.columns")
+                    }
+                    .tag(FinanceTab.accounts)
 
-                    Text("Transactions will appear here after you connect")
-                        .foregroundStyle(.secondary)
-                }
-                .padding()
+                SpendingView()
+                    .tabItem {
+                        Label("Spending", systemImage: "chart.pie")
+                    }
+                    .tag(FinanceTab.spending)
+
+                IncomeView()
+                    .tabItem {
+                        Label("Income", systemImage: "arrow.down.left")
+                    }
+                    .tag(FinanceTab.income)
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Overview")
+            .navigationTitle(selectedTab.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        isSettingsPresented = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Settings")
+                }
+            }
+        }
+        .tint(.indigo)
+        .sheet(isPresented: $isSettingsPresented) {
+            SettingsView()
+        }
+    }
+}
+
+private enum FinanceTab: Hashable {
+    case dashboard
+    case accounts
+    case spending
+    case income
+
+    var title: String {
+        switch self {
+        case .dashboard: return "Dashboard"
+        case .accounts: return "Accounts"
+        case .spending: return "Spending"
+        case .income: return "Income"
         }
     }
 }
