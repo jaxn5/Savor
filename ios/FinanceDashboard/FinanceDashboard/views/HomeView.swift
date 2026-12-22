@@ -9,28 +9,35 @@ struct HomeView: View {
             TabView(selection: $selectedTab) {
                 DashboardView()
                     .tabItem {
-                        Label("Dashboard", systemImage: "square.grid.2x2")
+                        Image(systemName: "square.grid.2x2.fill")
+                        Text("Dashboard")
                     }
                     .tag(FinanceTab.dashboard)
 
                 AccountsView()
                     .tabItem {
-                        Label("Accounts", systemImage: "building.columns")
+                        Image(systemName: "building.columns")
+                        Text("Accounts")
                     }
                     .tag(FinanceTab.accounts)
 
                 SpendingView()
                     .tabItem {
-                        Label("Spending", systemImage: "chart.pie")
+                        Image(systemName: "chart.pie.fill")
+                        Text("Spending")
                     }
                     .tag(FinanceTab.spending)
 
                 IncomeView()
                     .tabItem {
-                        Label("Income", systemImage: "arrow.down.left")
+                        Image(systemName: "arrow.down.left.circle.fill")
+                        Text("Income")
                     }
                     .tag(FinanceTab.income)
             }
+            .toolbar(.visible, for: .tabBar)
+            .toolbarBackground(Color(.secondarySystemGroupedBackground), for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
             .navigationTitle(selectedTab.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
